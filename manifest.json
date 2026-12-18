@@ -1,8 +1,8 @@
 
 {
-  "name": "ElcarlotCUT PRO — Sheet Cutting Optimizer",
-  "short_name": "ElcarlotCUT",
-  "description": "ElcarlotCUT PRO — optimasi pemotongan plywood dan sheet untuk produksi furniture.",
+  "name": "ElcarlotCUT PRO",
+  "short_name": "ElcarlotCUT PRO",
+  "description": "Furniture Cutting System",
   "lang": "id",
   "start_url": "./index.html",
   "scope": "./",

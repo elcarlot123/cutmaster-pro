@@ -61,13 +61,13 @@
     partsCsv,
     sheetSvg,
     saveJson(project) {
-      download(`${safeName(project.name)}-cutmaster.json`, JSON.stringify(project, null, 2), "application/json");
+      download(`elcarlotcut-pro-${safeName(project.name)}.json`, JSON.stringify(project, null, 2), "application/json");
     },
     saveCsv(project) {
-      download(`${safeName(project.name)}-cutlist.csv`, partsCsv(project), "text/csv;charset=utf-8");
+      download(`elcarlotcut-pro-${safeName(project.name)}-cutlist.csv`, partsCsv(project), "text/csv;charset=utf-8");
     },
     saveSvg(sheet) {
-      download(`${safeName(sheet.material)}-sheet-${sheet.number}.svg`, sheetSvg(sheet, 1), "image/svg+xml");
+      download(`elcarlotcut-pro-${safeName(sheet.material)}-sheet-${sheet.number}.svg`, sheetSvg(sheet, 1), "image/svg+xml");
     },
     savePng(canvas, name) {
       canvas.toBlob((blob) => {
@@ -87,9 +87,9 @@
       const result = project.results;
       const parts = (project.parts || []).map((part) => `<tr><td>${escapeXml(part.name)}</td><td>${escapeXml(part.materialId)}</td><td>${part.length} × ${part.width} mm</td><td>${part.quantity}</td><td>${escapeXml(part.grain || "any")}</td></tr>`).join("");
       const sheets = (result?.sheets || []).map((sheet) => `<section class="sheet"><h2>Sheet ${sheet.number} · ${escapeXml(sheet.material)} · ${sheet.sheetWidth} × ${sheet.sheetLength} mm</h2><p>${sheet.placements.length} parts · ${sheet.source === "remnant" ? "Remnant" : "Sheet baru"} · Kerf ${sheet.kerf} mm</p>${sheetSvg(sheet)}</section>`).join("");
-      const report = `<html><head><meta charset="utf-8"><title>${escapeXml(project.name)} — CUTMASTER PRO</title><style>
+      const report = `<html><head><meta charset="utf-8"><title>${escapeXml(project.name)} — ElcarlotCUT PRO</title><style>
         body{font:12px Arial,sans-serif;color:#172019;margin:28px}h1{font-size:24px;margin:0 0 4px}h2{font-size:15px;margin:18px 0 5px}p{color:#53615b;margin:4px 0 12px}.meta{display:flex;gap:25px;margin:14px 0 20px}.meta span{display:block;color:#69766f;font-size:10px;margin-bottom:3px}table{width:100%;border-collapse:collapse;font-size:10px}th,td{text-align:left;padding:7px;border-bottom:1px solid #d8ded9}th{background:#edf1ed;text-transform:uppercase;font-size:9px}.summary{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 0}.summary div{border:1px solid #d8ded9;padding:9px}.summary small{display:block;color:#69766f}.summary strong{display:block;margin-top:3px}.sheet{page-break-before:always}.sheet svg{width:min(100%,760px);height:auto;max-height:75vh;object-fit:contain;border:1px solid #cbd4ce}.notes{white-space:pre-wrap}@media print{body{margin:14mm}.sheet svg{max-height:240mm}}
-        </style></head><body><h1>CUTMASTER PRO · Laporan produksi</h1><p>Ringkasan kebutuhan dan layout pemotongan</p><div class="meta"><div><span>PROYEK</span><strong>${escapeXml(project.name)}</strong></div><div><span>PELANGGAN</span><strong>${escapeXml(project.customer || "—")}</strong></div><div><span>TANGGAL</span><strong>${escapeXml(project.date || "—")}</strong></div></div>
+        </style></head><body><h1>ElcarlotCUT PRO</h1><p>Furniture Cutting System</p><div class="meta"><div><span>PROYEK</span><strong>${escapeXml(project.name)}</strong></div><div><span>PELANGGAN</span><strong>${escapeXml(project.customer || "—")}</strong></div><div><span>TANGGAL</span><strong>${escapeXml(project.date || "—")}</strong></div></div>
         <h2>Daftar potong</h2><table><thead><tr><th>Nama</th><th>Material ID</th><th>Ukuran</th><th>Qty</th><th>Serat</th></tr></thead><tbody>${parts}</tbody></table>
         ${result ? `<h2>Ringkasan optimasi</h2><div class="summary"><div><small>Total sheet</small><strong>${result.totals.totalSheets}</strong></div><div><small>Area sheet</small><strong>${Math.round(result.totals.sheetArea / 1e6 * 100) / 100} m²</strong></div><div><small>Area parts</small><strong>${Math.round(result.totals.partArea / 1e6 * 100) / 100} m²</strong></div><div><small>Efisiensi</small><strong>${Math.round(result.totals.utilization * 10) / 10}%</strong></div><div><small>Kerf loss</small><strong>${Math.round(result.totals.kerfLoss / 1e6 * 100) / 100} m²</strong></div><div><small>Trim loss</small><strong>${Math.round(result.totals.trimLoss / 1e6 * 100) / 100} m²</strong></div><div><small>Remnant reusable</small><strong>${Math.round(result.totals.reusableRemnant / 1e6 * 100) / 100} m²</strong></div><div><small>Unusable waste</small><strong>${Math.round(result.totals.unusableWaste / 1e6 * 100) / 100} m²</strong></div></div>${sheets}` : "<p>Belum ada hasil optimasi tersimpan.</p>"}
         ${project.notes ? `<h2>Catatan</h2><p class="notes">${escapeXml(project.notes)}</p>` : ""}<script>window.onload=()=>window.print()</script></body></html>`;
@@ -103,6 +103,6 @@
   };
 
   function safeName(name) {
-    return String(name || "cutmaster").toLowerCase().replace(/[^a-z0-9-]+/g, "-").replace(/^-|-$/g, "") || "cutmaster";
+    return String(name || "elcarlotcut-pro").toLowerCase().replace(/[^a-z0-9-]+/g, "-").replace(/^-|-$/g, "") || "elcarlotcut-pro";
   }
 })(typeof globalThis !== "undefined" ? globalThis : window);

@@ -79,7 +79,7 @@
     exportBackup: () => JSON.stringify(state, null, 2),
     importBackup(data) {
       if (!data || data.version !== 1 || !Array.isArray(data.materials) || !Array.isArray(data.projects)) {
-        throw new Error("File cadangan bukan format CUTMASTER PRO yang didukung.");
+        throw new Error("File cadangan bukan format ElcarlotCUT PRO yang didukung.");
       }
       state = { ...clone(defaults), ...data, settings: { ...defaults.settings, ...(data.settings || {}) } };
       save();
