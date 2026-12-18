@@ -71,6 +71,7 @@ private fun Workspace(initial: List<CutPart>, persist: (List<CutPart>)->Unit) {
                 result?.let { r ->
                     item { Text("HASIL OPTIMASI",color=Color(0xFFC6F36B)); Text("${r.totals.totalSheets} sheet · ${r.algorithm} · utilisasi ${"%.1f".format(r.totals.utilization)}%",color=Color.White) }
                     items(r.sheets) { s ->
+                        CutDiagram(s)
                         Card(Modifier.fillMaxWidth()) { Column(Modifier.padding(12.dp)) {
                             Text("Sheet ${s.number} · ${s.placements.size} komponen")
                             s.placements.forEach { p -> Text("${p.name} ${p.width.toInt()}×${p.length.toInt()} @ ${p.x.toInt()},${p.y.toInt()}${if(p.rotated)" (rotasi)" else ""}",style=MaterialTheme.typography.bodySmall) }
