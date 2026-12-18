@@ -27,7 +27,7 @@ class CutOptimizerTest {
     @Test
     fun rotatesPartWhenRequiredToFit() {
         val part=CutPart("rot","Tall panel",300.0,900.0,1,rotationAllowed=true)
-        val result=CutOptimizer.optimize(listOf(part),SheetOptions(sheetWidth=850.0,sheetLength=500.0,kerf=2.0))
+        val result=CutOptimizer.optimize(listOf(part),SheetOptions(sheetWidth=950.0,sheetLength=500.0,kerf=2.0))
         assertEquals(1,result.partsPlaced)
         assertTrue(result.sheets.single().placements.single().rotated)
     }
