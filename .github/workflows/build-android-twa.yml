@@ -43,6 +43,34 @@ jobs:
       - name: Install Bubblewrap
         run: npm install --global @bubblewrap/cli@1.28.1
 
+      - name: Configure Bubblewrap toolchain
+        run: |
+          node <<'NODE'
+          const fs = require("node:fs");
+          const path = require("node:path");
+
+          const jdkPath = process.env.JAVA_HOME;
+          const androidSdkPath = process.env.ANDROID_HOME;
+          for (const [name, value] of [
+            ["JAVA_HOME", jdkPath],
+            ["ANDROID_HOME", androidSdkPath],
+          ]) {
+            if (!value || !fs.statSync(value, { throwIfNoEntry: false })?.isDirectory()) {
+              throw new Error(`${name} must point to an existing directory`);
+            }
+          }
+
+          const configDir = path.join(process.env.HOME, ".bubblewrap");
+          fs.mkdirSync(configDir, { recursive: true, mode: 0o700 });
+          const configPath = path.join(configDir, "config.json");
+          fs.writeFileSync(
+            configPath,
+            `${JSON.stringify({ jdkPath, androidSdkPath }, null, 2)}\n`,
+            { mode: 0o600 },
+          );
+          fs.chmodSync(configPath, 0o600);
+          NODE
+
       - name: Generate Android project
         run: |
           mkdir -p android
