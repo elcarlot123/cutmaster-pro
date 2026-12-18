@@ -36,6 +36,9 @@ jobs:
 
       - name: Set up Android SDK
         uses: android-actions/setup-android@v3
+        with:
+          cmdline-tools-version: 12266719
+          packages: "platforms;android-36 build-tools;36.0.0"
 
       - name: Install Bubblewrap
         run: npm install --global @bubblewrap/cli@1.28.1
