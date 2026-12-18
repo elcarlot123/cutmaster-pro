@@ -46,6 +46,12 @@ node --test tests/optimizer.test.js
 
 In repository settings, enable **Pages** and select the `main` branch with the repository root as the source. No build command or server-side component is required.
 
+## Android app (Trusted Web Activity)
+
+The Android build workflow creates APK/AAB artifacts only; it does not deploy to or change the GitHub Pages site. Pull requests and pushes to `main` build unsigned artifacts. Run **Build Android TWA** manually from the Actions tab for a signed build, after adding these repository secrets: `ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASSWORD`, and `ANDROID_KEY_PASSWORD`. The key alias is `cutmasterpro`. Keep the keystore and passwords private and back up the keystore securely; future app updates must use the same signing key.
+
+For the app to open fullscreen as a Trusted Web Activity, publish a Digital Asset Links file at `/.well-known/assetlinks.json` for the Pages site using the SHA-256 fingerprint of the signing certificate. This requires the Pages site to be enabled and the signing key to exist.
+
 ## Data
 
 The app starts with example plywood/MDF inventory. Use **Reports & export → Backup JSON** before clearing browser storage or moving devices. Restoring a backup replaces the current local dataset.
