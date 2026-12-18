@@ -844,7 +844,7 @@
       }
       case "save-png": {
         const canvas = $("#diagramCanvas");
-        if (canvas) window.CutExport.savePng(canvas, `${activeProject()?.name || "cutmaster"}-sheet-${activeSheet + 1}`);
+        if (canvas) window.CutExport.savePng(canvas, `elcarlotcut-pro-${activeProject()?.name || "project"}-sheet-${activeSheet + 1}`);
         break;
       }
       case "print": window.CutExport.print(); break;
@@ -852,7 +852,7 @@
       case "export-project-json": { const project = activeProject(); if (project) window.CutExport.saveJson(project); break; }
       case "export-csv": { const project = activeProject(); if (project) window.CutExport.saveCsv(project); break; }
       case "import-cutlist": $("#importFile").dataset.importType = "cutlist"; $("#importFile").click(); break;
-      case "backup": window.CutExport.download("cutmaster-pro-backup.json", store.exportBackup(), "application/json"); break;
+      case "backup": window.CutExport.download("elcarlotcut-pro-backup.json", store.exportBackup(), "application/json"); break;
       case "restore": $("#importFile").dataset.importType = "backup"; $("#importFile").click(); break;
       case "save-settings": saveSettings(); break;
       case "reset-data":

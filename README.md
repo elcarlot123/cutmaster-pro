@@ -1,4 +1,6 @@
-# CUTMASTER PRO
+# ElcarlotCUT PRO
+
+Furniture Cutting System
 
 Offline-capable sheet cutting planner for furniture production. The application is built with HTML, CSS, and vanilla JavaScript; project data stays in browser `localStorage` unless the user exports a backup.
 
