@@ -1,4 +1,4 @@
-const CACHE = "cutmaster-pro-v1";
+const CACHE = "cutmaster-pro-v2";
 const APP_ASSETS = [
   "./",
   "./index.html",
@@ -10,6 +10,7 @@ const APP_ASSETS = [
   "./app.js",
   "./manifest.json",
   "./assets/icons/icon.svg",
+  "./assets/icons/logo-elcarlotcut-pro-1024.png",
   "./data/materials.json",
   "./data/presets.json",
   "./data/settings.json"
