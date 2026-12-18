@@ -33,6 +33,8 @@ class NativeWorkspaceActivity : ComponentActivity() {
 @Composable
 private fun Workspace(initial: List<CutPart>, persist: (List<CutPart>)->Unit) {
     val parts= remember { mutableStateListOf<CutPart>().apply { addAll(initial) } }
+    var result by remember { mutableStateOf<CutResult?>(null) }
+    var message by remember { mutableStateOf("") }
     val context = LocalContext.current
     val exportLauncher = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/json")) { uri ->
         if (uri != null) runCatching {
@@ -60,7 +62,6 @@ private fun Workspace(initial: List<CutPart>, persist: (List<CutPart>)->Unit) {
     var h by remember { mutableStateOf("600") }; var q by remember { mutableStateOf("1") }
     var sw by remember { mutableStateOf("1220") }; var sh by remember { mutableStateOf("2440") }
     var kerf by remember { mutableStateOf("2") }; var mode by remember { mutableStateOf("balanced") }
-    var result by remember { mutableStateOf<CutResult?>(null) }; var message by remember { mutableStateOf("") }
     MaterialTheme(colorScheme=darkColorScheme(primary=Color(0xFFC6F36B),background=Color(0xFF101923),surface=Color(0xFF1A2733))) {
         Scaffold(containerColor=Color(0xFF101923)) { pad ->
             LazyColumn(Modifier.fillMaxSize().padding(pad).padding(18.dp),verticalArrangement=Arrangement.spacedBy(12.dp),contentPadding=PaddingValues(bottom=24.dp)) {
