@@ -1,6 +1,9 @@
 package com.elcarlot.elcarlotcutpro
 
 import android.os.Bundle
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.ui.platform.LocalContext
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.compose.foundation.layout.*
@@ -30,6 +33,29 @@ class NativeWorkspaceActivity : ComponentActivity() {
 @Composable
 private fun Workspace(initial: List<CutPart>, persist: (List<CutPart>)->Unit) {
     val parts= remember { mutableStateListOf<CutPart>().apply { addAll(initial) } }
+    val context = LocalContext.current
+    val exportLauncher = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/json")) { uri ->
+        if (uri != null) runCatching {
+            val array = JSONArray()
+            parts.forEach { p -> array.put(JSONObject().put("id",p.id).put("name",p.name).put("w",p.width).put("h",p.length).put("q",p.quantity).put("rotate",p.rotationAllowed)) }
+            context.contentResolver.openOutputStream(uri)?.bufferedWriter()?.use { it.write(JSONObject().put("format","elcarlotcut-backup-v1").put("parts",array).toString(2)) }
+            message = "Cadangan berhasil diekspor."
+        }.onFailure { message = "Gagal ekspor: " + it.message }
+    }
+    val importLauncher = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
+        if (uri != null) runCatching {
+            val raw = context.contentResolver.openInputStream(uri)?.bufferedReader()?.use { it.readText() } ?: error("File tidak dapat dibaca.")
+            val root = JSONObject(raw)
+            require(root.optString("format") == "elcarlotcut-backup-v1") { "Format cadangan tidak dikenali." }
+            val array = root.getJSONArray("parts")
+            val restored = (0 until array.length()).map { i ->
+                val p = array.getJSONObject(i)
+                CutPart(p.getString("id"),p.getString("name"),p.getDouble("w"),p.getDouble("h"),p.optInt("q",1),p.optBoolean("rotate",true))
+            }
+            parts.clear(); parts.addAll(restored); persist(parts.toList()); result = null
+            message = "Cadangan berhasil dipulihkan: " + restored.size + " jenis komponen."
+        }.onFailure { message = "Gagal impor: " + it.message }
+    }
     var name by remember { mutableStateOf("") }; var w by remember { mutableStateOf("400") }
     var h by remember { mutableStateOf("600") }; var q by remember { mutableStateOf("1") }
     var sw by remember { mutableStateOf("1220") }; var sh by remember { mutableStateOf("2440") }
@@ -40,6 +66,10 @@ private fun Workspace(initial: List<CutPart>, persist: (List<CutPart>)->Unit) {
             LazyColumn(Modifier.fillMaxSize().padding(pad).padding(18.dp),verticalArrangement=Arrangement.spacedBy(12.dp),contentPadding=PaddingValues(bottom=24.dp)) {
                 item { Text("ELCARLOTCUT",color=Color(0xFFC6F36B)); Text("elcarlotcut optimizer",style=MaterialTheme.typography.headlineMedium,color=Color.White); Text("Native Android · Offline",color=Color.LightGray) }
                 item { Text("DAFTAR POTONG",color=Color(0xFFC6F36B)); OutlinedTextField(name,{name=it},label={Text("Nama komponen")},modifier=Modifier.fillMaxWidth()) }
+                item { Row(horizontalArrangement=Arrangement.spacedBy(8.dp)) {
+                    OutlinedButton(onClick={exportLauncher.launch("elcarlotcut-backup.json")},modifier=Modifier.weight(1f)) { Text("Ekspor backup") }
+                    OutlinedButton(onClick={importLauncher.launch(arrayOf("application/json"))},modifier=Modifier.weight(1f)) { Text("Pulihkan backup") }
+                } }
                 item { Row(horizontalArrangement=Arrangement.spacedBy(8.dp)) { OutlinedTextField(w,{w=it},label={Text("Lebar mm")},modifier=Modifier.weight(1f)); OutlinedTextField(h,{h=it},label={Text("Panjang mm")},modifier=Modifier.weight(1f)) } }
                 item { OutlinedTextField(q,{q=it},label={Text("Jumlah")},modifier=Modifier.fillMaxWidth()) }
                 item { Button(onClick={
