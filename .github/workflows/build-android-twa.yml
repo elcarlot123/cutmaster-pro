@@ -139,6 +139,8 @@ jobs:
           test -n "$ANDROID_KEY_PASSWORD"
           mkdir -p android
           printf '%s' "$ANDROID_KEYSTORE_BASE64" | base64 --decode > android/android.keystore
+          test -s android/android.keystore
+          file android/android.keystore
           chmod 600 android/android.keystore
 
       - name: Build signed Android app
