@@ -38,7 +38,7 @@ jobs:
         uses: android-actions/setup-android@v3
         with:
           cmdline-tools-version: 12266719
-          packages: "platforms;android-36 build-tools;36.0.0"
+          packages: "platforms;android-36 build-tools;36.1.0"
 
       - name: Install Bubblewrap
         run: npm install --global @bubblewrap/cli@1.28.1
@@ -60,6 +60,42 @@ jobs:
             }
           }
 
+          function requireDirectory(target, name) {
+            if (!fs.existsSync(target) || !fs.statSync(target).isDirectory()) {
+              throw new Error(`${name} is missing from ${androidSdkPath}`);
+            }
+          }
+
+          function requireFile(target, name) {
+            if (!fs.existsSync(target) || !fs.statSync(target).isFile()) {
+              throw new Error(`${name} is missing from ${androidSdkPath}`);
+            }
+          }
+
+          function requireExecutable(target, name) {
+            requireFile(target, name);
+            fs.accessSync(target, fs.constants.X_OK);
+          }
+
+          const sdkManagerPath = path.join(
+            androidSdkPath, "cmdline-tools", "16.0", "bin", "sdkmanager",
+          );
+          const platformPath = path.join(androidSdkPath, "platforms", "android-36");
+          const buildToolsPath = path.join(androidSdkPath, "build-tools", "36.1.0");
+          requireExecutable(sdkManagerPath, "Android SDK Command-line Tools 16.0");
+          requireDirectory(platformPath, "Android SDK platform 36");
+          requireFile(path.join(platformPath, "android.jar"), "Android SDK platform android.jar");
+          requireDirectory(buildToolsPath, "Android SDK Build Tools 36.1.0");
+          requireExecutable(path.join(buildToolsPath, "zipalign"), "Android SDK zipalign");
+          requireExecutable(path.join(buildToolsPath, "apksigner"), "Android SDK apksigner");
+
+          const sdkManagerShimPath = path.join(androidSdkPath, "bin", "sdkmanager");
+          fs.mkdirSync(path.dirname(sdkManagerShimPath), { recursive: true });
+          if (!fs.existsSync(sdkManagerShimPath)) {
+            fs.symlinkSync(sdkManagerPath, sdkManagerShimPath);
+          }
+          requireExecutable(sdkManagerShimPath, "Bubblewrap-compatible sdkmanager");
+
           const configDir = path.join(process.env.HOME, ".bubblewrap");
           fs.mkdirSync(configDir, { recursive: true, mode: 0o700 });
           const configPath = path.join(configDir, "config.json");
@@ -70,6 +106,9 @@ jobs:
           );
           fs.chmodSync(configPath, 0o600);
           NODE
+
+      - name: Validate Bubblewrap toolchain
+        run: bubblewrap doctor
 
       - name: Generate Android project
         run: |
