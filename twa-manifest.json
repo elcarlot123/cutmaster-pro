@@ -1,0 +1,26 @@
+{
+  "packageId": "com.elcarlot123.cutmasterpro",
+  "host": "elcarlot123.github.io",
+  "name": "ElcarlotCUT PRO",
+  "launcherName": "ElcarlotCUT PRO",
+  "display": "standalone",
+  "themeColor": "#111a24",
+  "themeColorDark": "#111a24",
+  "navigationColor": "#111a24",
+  "navigationColorDark": "#111a24",
+  "backgroundColor": "#0d141c",
+  "enableNotifications": false,
+  "startUrl": "/cutmaster-pro/",
+  "iconUrl": "https://elcarlot123.github.io/cutmaster-pro/assets/icons/icon-512.png",
+  "splashScreenFadeOutDuration": 300,
+  "signingKey": {
+    "path": "android.keystore",
+    "alias": "cutmasterpro"
+  },
+  "appVersionCode": 1,
+  "appVersion": "1.0.0",
+  "generatorApp": "bubblewrap-cli",
+  "webManifestUrl": "https://elcarlot123.github.io/cutmaster-pro/manifest.json",
+  "fallbackType": "customtabs",
+  "orientation": "any"
+}

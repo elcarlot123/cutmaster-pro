@@ -1,0 +1,91 @@
+name: Build Android TWA
+
+on:
+  pull_request:
+    paths:
+      - "twa-manifest.json"
+      - ".github/workflows/build-android-twa.yml"
+  push:
+    branches:
+      - main
+    paths:
+      - "twa-manifest.json"
+      - ".github/workflows/build-android-twa.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install Bubblewrap
+        run: npm install --global @bubblewrap/cli@1.28.1
+
+      - name: Generate Android project
+        run: |
+          mkdir -p android
+          bubblewrap update --manifest=twa-manifest.json --directory=android --skipVersionUpgrade
+
+      - name: Prepare signing key
+        if: github.event_name == 'workflow_dispatch'
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          test -n "$ANDROID_KEYSTORE_BASE64"
+          test -n "$ANDROID_KEYSTORE_PASSWORD"
+          test -n "$ANDROID_KEY_PASSWORD"
+          mkdir -p android
+          printf '%s' "$ANDROID_KEYSTORE_BASE64" | base64 --decode > android/android.keystore
+          chmod 600 android/android.keystore
+
+      - name: Build signed Android app
+        if: github.event_name == 'workflow_dispatch'
+        env:
+          BUBBLEWRAP_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          BUBBLEWRAP_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          bubblewrap build \
+            --manifest=twa-manifest.json \
+            --directory=android \
+            --skipPwaValidation \
+            --signingKeyPath=android/android.keystore
+
+      - name: Build unsigned Android app
+        if: github.event_name != 'workflow_dispatch'
+        run: |
+          bubblewrap build \
+            --manifest=twa-manifest.json \
+            --directory=android \
+            --skipPwaValidation \
+            --skipSigning
+
+      - name: Upload Android artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: android-twa
+          path: |
+            android/app-release-*.apk
+            android/app-release-*.aab
+            android/app/build/outputs/bundle/release/*.aab
+          if-no-files-found: error
