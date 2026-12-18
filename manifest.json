@@ -1,7 +1,8 @@
+
 {
-  "name": "CUTMASTER PRO — Sheet Cutting Optimizer",
-  "short_name": "CUTMASTER PRO",
-  "description": "Optimasi pemotongan sheet untuk produksi furniture.",
+  "name": "ElcarlotCUT PRO — Sheet Cutting Optimizer",
+  "short_name": "ElcarlotCUT",
+  "description": "ElcarlotCUT PRO — optimasi pemotongan plywood dan sheet untuk produksi furniture.",
   "lang": "id",
   "start_url": "./index.html",
   "scope": "./",
@@ -15,7 +16,19 @@
       "src": "./assets/icons/icon.svg",
       "sizes": "any",
       "type": "image/svg+xml",
-      "purpose": "any maskable"
+      "purpose": "any"
+    },
+    {
+      "src": "./assets/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./assets/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
     }
   ]
 }
