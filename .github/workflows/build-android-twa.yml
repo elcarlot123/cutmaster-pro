@@ -110,10 +110,22 @@ jobs:
       - name: Validate Bubblewrap toolchain
         run: bubblewrap doctor
 
+      - name: Validate TWA manifest package ID
+        run: |
+          node -e 'const manifest = require("./twa-manifest.json"); if (manifest.packageId !== "com.elcarlot.elcarlotcutpro") throw new Error(`Unexpected Android package ID: ${manifest.packageId}`);'
+
       - name: Generate Android project
         run: |
           mkdir -p android
           bubblewrap update --manifest=twa-manifest.json --directory=android --skipVersionUpgrade
+
+      - name: Validate Gradle Wrapper
+        run: |
+          test -f android/gradlew
+          test -f android/gradle/wrapper/gradle-wrapper.jar
+          test -f android/gradle/wrapper/gradle-wrapper.properties
+          chmod +x android/gradlew
+          test -x android/gradlew
 
       - name: Prepare signing key
         if: github.event_name == 'workflow_dispatch'
@@ -135,18 +147,18 @@ jobs:
           BUBBLEWRAP_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
           BUBBLEWRAP_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
         run: |
+          cd android
           bubblewrap build \
-            --manifest=twa-manifest.json \
-            --directory=android \
+            --manifest=../twa-manifest.json \
             --skipPwaValidation \
-            --signingKeyPath=android/android.keystore
+            --signingKeyPath=android.keystore
 
       - name: Build unsigned Android app
         if: github.event_name != 'workflow_dispatch'
         run: |
+          cd android
           bubblewrap build \
-            --manifest=twa-manifest.json \
-            --directory=android \
+            --manifest=../twa-manifest.json \
             --skipPwaValidation \
             --skipSigning
 
