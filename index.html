@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#111a24">
+  <meta name="description" content="CUTMASTER PRO — optimasi pemotongan sheet untuk produksi furniture.">
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" href="./assets/icons/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./style.css">
+  <title>CUTMASTER PRO — Sheet Optimizer</title>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#dashboard" aria-label="CUTMASTER PRO dashboard">
+        <span class="brand-mark">C<span>+</span></span>
+        <span class="brand-copy"><strong>CUTMASTER</strong><small>PRODUCTION SUITE</small></span>
+      </a>
+      <div class="nav-caption">WORKSPACE</div>
+      <nav class="side-nav" aria-label="Navigasi utama">
+        <a href="#dashboard" data-nav="dashboard"><span class="nav-icon">⌂</span>Dashboard</a>
+        <a href="#project" data-nav="project"><span class="nav-icon">＋</span>Proyek baru</a>
+        <a href="#cutlist" data-nav="cutlist"><span class="nav-icon">▤</span>Daftar potong</a>
+        <a href="#optimizer" data-nav="optimizer"><span class="nav-icon">◈</span>Sheet optimizer</a>
+        <a href="#diagram" data-nav="diagram"><span class="nav-icon">▧</span>Diagram potong</a>
+      </nav>
+      <div class="nav-caption">INVENTORY</div>
+      <nav class="side-nav" aria-label="Inventaris">
+        <a href="#materials" data-nav="materials"><span class="nav-icon">▦</span>Material</a>
+        <a href="#remnants" data-nav="remnants"><span class="nav-icon">◫</span>Sisa material <span class="nav-count" id="remnantCount">0</span></a>
+        <a href="#history" data-nav="history"><span class="nav-icon">◷</span>Riwayat proyek</a>
+      </nav>
+      <div class="nav-caption">SYSTEM</div>
+      <nav class="side-nav">
+        <a href="#reports" data-nav="reports"><span class="nav-icon">▥</span>Laporan & ekspor</a>
+        <a href="#settings" data-nav="settings"><span class="nav-icon">⚙</span>Pengaturan</a>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="offline-pill"><span class="status-dot"></span><span id="connectionLabel">Siap digunakan offline</span></div>
+        <button class="profile-button" id="themeToggle" type="button" aria-label="Ganti tema">
+          <span class="avatar">CM</span><span><strong>Workshop lokal</strong><small>Data tersimpan di perangkat</small></span><span class="theme-glyph">◐</span>
+        </button>
+      </div>
+    </aside>
+
+    <div class="app-main">
+      <header class="topbar">
+        <button class="icon-button mobile-menu" id="menuToggle" aria-label="Buka navigasi">☰</button>
+        <div class="breadcrumb"><span>WORKSPACE</span><b>/</b><strong id="pageCrumb">Dashboard</strong></div>
+        <div class="topbar-actions">
+          <span class="top-date" id="todayLabel"></span>
+          <button class="icon-button" id="installButton" type="button" hidden aria-label="Instal aplikasi">↓</button>
+          <button class="button button-primary button-small" data-action="new-project"><span>＋</span> Proyek baru</button>
+        </div>
+      </header>
+      <main id="viewRoot" class="view-root" tabindex="-1"></main>
+      <footer class="app-footer"><span>CUTMASTER PRO <i>•</i> WORKSHOP EDITION</span><span>Semua data tersimpan di perangkat ini</span></footer>
+      <nav class="bottom-nav" aria-label="Navigasi mobile">
+        <a href="#dashboard" data-nav="dashboard"><span>⌂</span>Dashboard</a>
+        <a href="#project" data-nav="project"><span>＋</span>Proyek</a>
+        <a href="#cutlist" data-nav="cutlist"><span>▤</span>Cut list</a>
+        <a href="#diagram" data-nav="diagram"><span>▧</span>Diagram</a>
+      </nav>
+    </div>
+  </div>
+  <div class="toast-region" id="toastRegion" aria-live="polite"></div>
+  <input id="importFile" type="file" accept=".json,.csv,application/json,text/csv" hidden>
+  <script src="./storage.js"></script>
+  <script src="./optimizer.js"></script>
+  <script src="./export.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

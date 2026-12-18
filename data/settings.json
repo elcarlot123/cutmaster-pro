@@ -1,0 +1,16 @@
+{
+  "language": "id",
+  "unit": "mm",
+  "currency": "IDR",
+  "kerf": 2,
+  "trim": {
+    "top": 0,
+    "bottom": 0,
+    "left": 0,
+    "right": 0
+  },
+  "mode": "balanced",
+  "theme": "dark",
+  "precision": 1,
+  "remnantMin": 200
+}

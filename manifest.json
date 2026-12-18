@@ -1,0 +1,21 @@
+{
+  "name": "CUTMASTER PRO — Sheet Cutting Optimizer",
+  "short_name": "CUTMASTER PRO",
+  "description": "Optimasi pemotongan sheet untuk produksi furniture.",
+  "lang": "id",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0d141c",
+  "theme_color": "#111a24",
+  "categories": ["productivity", "utilities"],
+  "icons": [
+    {
+      "src": "./assets/icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

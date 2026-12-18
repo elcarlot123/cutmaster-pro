@@ -1,0 +1,37 @@
+[
+  {
+    "id": "plywood-2440x1220",
+    "name": "Plywood standar",
+    "type": "Plywood",
+    "sheetLength": 2440,
+    "sheetWidth": 1220,
+    "thicknessPresets": [3, 4, 6, 9, 12, 15, 18, 25],
+    "grain": "vertical"
+  },
+  {
+    "id": "mdf-2440x1220",
+    "name": "MDF standar",
+    "type": "MDF",
+    "sheetLength": 2440,
+    "sheetWidth": 1220,
+    "thicknessPresets": [3, 4, 6, 9, 12, 15, 18, 25],
+    "grain": "any"
+  },
+  {
+    "id": "mdf-1830x1220",
+    "name": "MDF alternatif",
+    "type": "MDF",
+    "sheetLength": 1830,
+    "sheetWidth": 1220,
+    "thicknessPresets": [3, 4, 6, 9, 12, 15, 18, 25],
+    "grain": "any"
+  },
+  {
+    "id": "custom",
+    "name": "Custom sheet",
+    "type": "Lainnya",
+    "sheetLength": null,
+    "sheetWidth": null,
+    "thicknessPresets": []
+  }
+]

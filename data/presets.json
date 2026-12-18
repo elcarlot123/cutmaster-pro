@@ -1,0 +1,8 @@
+{
+  "units": ["mm"],
+  "kerfPresets": [1, 2, 2.5, 3],
+  "thicknessPresets": [3, 4, 6, 9, 12, 15, 18, 25],
+  "grainDirections": ["vertical", "horizontal", "any", "fixed"],
+  "surfaceConditions": ["Standar", "Satu sisi", "Dua sisi", "Finishing", "Custom"],
+  "optimizationModes": ["sheets", "waste", "grain", "guillotine", "balanced"]
+}
